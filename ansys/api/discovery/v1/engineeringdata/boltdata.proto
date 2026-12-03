@@ -10,6 +10,12 @@ service BoltData
 {
   //BoltData condition methods
   rpc GetFromLibrary(BoltDataLibraryRequest) returns (BoltDataCreationResponse);
+  rpc AddToLocalLibraries(BoltDataAddToLocalLibrariesRequest) returns (BoltDataAddToLocalLibrariesResponse);
+  rpc CreateLocalLibrary(BoltDataCreateLocalLibraryRequest) returns (BoltDataCreateLocalLibraryResponse);
+  rpc RemoveFromLocalLibraries(BoltDataRemoveFromLocalLibrariesRequest) returns (BoltDataRemoveFromLocalLibrariesResponse);
+  rpc GetAll(BoltDataGetAllRequest) returns (BoltDataGetAllResponse);
+  rpc GetById(BoltDataGetByIdRequest) returns (BoltDataGetByIdResponse);
+  rpc GetByLabel(BoltDataGetByLabelRequest) returns (BoltDataGetByLabelResponse);
 }
 
 //BoltData
@@ -20,6 +26,55 @@ message BoltDataLibraryRequest{
 message BoltDataCreationResponse{
   CreationResponse condition_response = 1;
   BoltDataDefinition condition_data = 2;
+}
+
+message BoltDataAddToLocalLibrariesRequest {
+  string label = 1;
+  repeated string library_names = 2;
+}
+
+message BoltDataAddToLocalLibrariesResponse {
+  CommandResponse command_response = 1;
+}
+
+message BoltDataCreateLocalLibraryRequest {
+  string library_name = 1;
+}
+
+message BoltDataCreateLocalLibraryResponse {
+  CommandResponse command_response = 1;
+}
+
+message BoltDataRemoveFromLocalLibrariesRequest {
+  string label = 1;
+  repeated string library_names = 2;
+}
+
+message BoltDataRemoveFromLocalLibrariesResponse {
+  CommandResponse command_response = 1;
+}
+
+message BoltDataGetAllRequest {
+}
+
+message BoltDataGetAllResponse {
+  repeated BoltDataDefinition bolt_data_definitions = 1;
+}
+
+message BoltDataGetByIdRequest {
+  GuidEntityIdentifier object_id = 1;
+}
+
+message BoltDataGetByIdResponse {
+  BoltDataDefinition bolt_data_definition = 1;
+}
+
+message BoltDataGetByLabelRequest {
+  string label = 1;
+}
+
+message BoltDataGetByLabelResponse {
+  BoltDataDefinition bolt_data_definition = 1;
 }
 
 //BoltData condition definitions
