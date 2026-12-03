@@ -1,0 +1,26 @@
+// Copyright 2026, ANSYS Inc. Unauthorized use, distribution or duplication is prohibited.
+syntax = "proto3";
+
+package ansys.api.discovery.v1.commands.progress;
+
+option csharp_namespace = "Ansys.Api.Discovery.V1.Commands.Progress";
+
+// Streaming service for getting live progress updates out of Discovery.
+// Clients subscribe to the currently running operation and receive a continuous feed of
+// progress events as they occur. The stream is closed by the server once the operation's
+// progress reaches completion.
+//
+service Progress{
+  rpc SubscribeToProgress(SubscribeToProgressRequest) returns(stream ProgressResponse);
+}
+
+message SubscribeToProgressRequest{
+}
+
+message ProgressResponse{
+  int32 current_progress = 1;
+  int32 total_progress = 2;
+  string state = 3;
+  string type = 4;
+  string task = 5;
+}
