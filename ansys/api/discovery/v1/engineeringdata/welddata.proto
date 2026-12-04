@@ -9,19 +9,64 @@ option csharp_namespace = "Ansys.Api.Discovery.V1.EngineeringData.WeldData";
 
 service WeldData
 {
-  rpc GetWeldDataFromLibrary(WeldDataLibraryRequest) returns (WeldDataCreationResponse);
+  rpc CreateContinuous(WeldDataCreateRequest) returns (WeldDataCreationResponse);
+  rpc CreateIntermittent(WeldDataCreateRequest) returns (WeldDataCreationResponse);
 
-  //size, is intermittent, intermittent_length, minimum_pitch, max_number_along_length, has_minimum_pitch, has_max_number_along_length 
+  rpc SetSize(SetWeldDataQuantityRequest) returns (SetResponse);
+  rpc SetIsIntermittent(SetWeldDataBooleanRequest) returns (SetResponse);
+  rpc SetIntermittentLength(SetWeldDataQuantityRequest) returns (SetResponse);
+  rpc SetMinimumPitch(SetWeldDataQuantityRequest) returns (SetResponse);
+  rpc SetMaxNumberOfWelds(SetWeldDataIntRequest) returns (SetResponse);
+  rpc SetHasMinimumPitch(SetWeldDataBooleanRequest) returns (SetResponse);
+  rpc SetHasMaxNumberOfWelds(SetWeldDataBooleanRequest) returns (SetResponse);
+
+  rpc GetAll(ParentEntityRequest) returns (GetAllWeldDataResponse);
+  rpc GetById(GetByIdRequest) returns (GetWeldDataResponse);
+  rpc GetByLabel(GetByLabelRequest) returns (GetWeldDataResponse);
+  rpc GetWeldDataFromLibrary(WeldDataLibraryRequest) returns (WeldDataCreationResponse);
+  rpc GetLibraryData(GetByLabelRequest) returns (GetWeldDataResponse);
+  rpc GetProjectData(GetByLabelRequest) returns (GetWeldDataResponse);
+  rpc GetLibraryOrProjectData(GetByLabelRequest) returns (GetWeldDataResponse);
 }
 
-//WeldData
 message WeldDataLibraryRequest{
   string label = 1;
+}
+
+message WeldDataCreateRequest {
+  string label = 1;
+  WeldDataProperties weld_properties = 2;
 }
 
 message WeldDataCreationResponse{
   CreationResponse response = 1;
   WeldDataDefinition engineering_data = 2;
+}
+
+message SetWeldDataQuantityRequest {
+  GuidEntityIdentifier id = 1;
+  repeated EntityIdentifier locations = 2;
+  Quantity value = 3;
+}
+
+message SetWeldDataBooleanRequest {
+  GuidEntityIdentifier id = 1;
+  repeated EntityIdentifier locations = 2;
+  bool value = 3;
+}
+
+message SetWeldDataIntRequest {
+  GuidEntityIdentifier id = 1;
+  repeated EntityIdentifier locations = 2;
+  int32 value = 3;
+}
+
+message GetAllWeldDataResponse {
+  repeated WeldDataDefinition engineering_data = 1;
+}
+
+message GetWeldDataResponse {
+  WeldDataDefinition engineering_data = 1;
 }
 
 //WeldData condition definitions

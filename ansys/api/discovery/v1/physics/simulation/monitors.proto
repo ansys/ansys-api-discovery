@@ -18,6 +18,8 @@ service Monitors
 
   rpc ClearAll(ClearAllMonitorsRequest) returns (SetResponse);
 
+  rpc Delete(MultipleEntitiesRequest) returns (DeleteResponse);
+
   rpc GetValues(GetMonitorValuesRequest) returns (GetMonitorValuesResponse);
 
   rpc GetValue(GetMonitorValueRequest) returns (GetMonitorValueResponse);
