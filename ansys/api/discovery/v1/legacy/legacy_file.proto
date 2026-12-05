@@ -1,0 +1,141 @@
+// Copyright 2026, ANSYS Inc. Unauthorized use, distribution or duplication is prohibited.
+
+// ##########################################################################################
+// ##                                                                                      ##
+// ##                     !!!  WARNING - LEGACY API - USE DISCOURAGED  !!!                 ##
+// ##                                                                                      ##
+// ##  The methods exposed by this service are LEGACY methods and are NOT aligned with     ##
+// ##  the ansys.api.discovery.v1 API design pattern (e.g. they rely on server-local file  ##
+// ##  paths instead of the streamed / entity-based v1 conventions).                       ##
+// ##                                                                                      ##
+// ##  - Their usage is STRONGLY DISCOURAGED. Prefer the equivalent v1 APIs                ##
+// ##    (e.g. ansys.api.discovery.v1.commands.file.File) whenever possible.               ##
+// ##  - Using them can lead to INCONSISTENCIES with the other v1 APIs.                    ##
+// ##  - Client-side SCRIPTING PORTABILITY IS NOT GUARANTEED when these methods are used.  ##
+// ##                                                                                      ##
+// ##########################################################################################
+
+syntax = "proto3";
+package ansys.api.discovery.v1.legacy.legacyfile;
+
+import "ansys/api/discovery/v1/commands/file.proto";
+import "ansys/api/discovery/v1/commonenums.proto";
+import "ansys/api/discovery/v1/commonmessages.proto";
+import "ansys/api/discovery/v1/design/designdoc.proto";
+import "ansys/api/discovery/v1/design/designmessages.proto";
+
+option csharp_namespace = "Ansys.Api.Discovery.V1.Legacy.LegacyFile";
+
+// WARNING - LEGACY SERVICE: not aligned with the v1 pattern, usage discouraged.
+// Using it can lead to inconsistencies with the other v1 APIs and client-side
+// scripting portability is not guaranteed. See the disclaimer at the top of this file.
+service LegacyFile {
+
+  rpc LegacyOpen(LegacyOpenRequest)
+    returns (LegacyOpenResponse);
+
+  rpc LegacySave(LegacySaveRequest)
+    returns (LegacySaveResponse);
+
+  rpc LegacyTransferToMechanical(LegacyTransferToMechanicalRequest)
+    returns (LegacyTransferToMechanicalResponse);
+
+  rpc LegacyTransferToFluent(LegacyTransferToFluentRequest)
+    returns (LegacyTransferToFluentResponse);
+
+  rpc LegacyTransferToHfss(LegacyTransferToHfssRequest)
+    returns (LegacyTransferToHfssResponse);
+
+  rpc LegacyTransferToIcepak(LegacyTransferToIcepakRequest)
+    returns (LegacyTransferToIcepakResponse);
+
+  rpc LegacyImportHeatLoads(LegacyImportHeatLoadsRequest)
+    returns (LegacyImportHeatLoadsResponse);
+
+  rpc LegacyExportTable(LegacyExportTableRequest)
+    returns (LegacyExportTableResponse);
+}
+
+message LegacyOpenRequest {
+  string file_path = 1;
+  ansys.api.discovery.v1.commands.file.OpenMode open_mode = 2;
+  bool import_named_selections = 3;
+  map<string, bool> import_options = 4;
+  map<string, ansys.api.discovery.v1.commands.file.ImportOptionDefinition> import_options_definitions = 5;
+}
+
+message LegacyOpenResponse {
+  ansys.api.discovery.v1.design.designdoc.DesignDocEntity design = 1;
+  CommandResponse command_response = 2;
+}
+
+message LegacySaveRequest {
+  FileFormat format = 1;
+  ansys.api.discovery.v1.commands.file.SaveMode save_mode = 2;
+  bool write_body_facets = 3;
+  optional EntityIdentifier parent_entity_id = 7; // this allows both part export and body export.
+  string file_path = 4;
+  optional ansys.api.discovery.v1.design.FMDExportOptions fmd_export_options = 8;
+  optional ansys.api.discovery.v1.design.PMDBExportOptions pmdb_export_options = 9;
+  ansys.api.discovery.v1.commands.file.SaveAsOptions save_as_options = 10;
+}
+
+message LegacySaveResponse {
+  string file_path = 1;
+  CommandResponse command_response = 2;
+}
+
+message LegacyTransferToMechanicalRequest {
+  string file_path = 1;
+  ansys.api.discovery.v1.commands.file.TransferPhysics transfer_physics = 2;
+}
+
+message LegacyTransferToMechanicalResponse {
+  CommandResponse command_response = 1;
+}
+
+message LegacyTransferToFluentRequest {
+  string file_path = 1;
+}
+
+message LegacyTransferToFluentResponse {
+  CommandResponse command_response = 1;
+}
+
+message LegacyTransferToHfssRequest {
+  string file_path = 1;
+}
+
+message LegacyTransferToHfssResponse {
+  CommandResponse command_response = 1;
+}
+
+message LegacyTransferToIcepakRequest {
+  string file_path = 1;
+  string file_filter = 2;
+}
+
+message LegacyTransferToIcepakResponse {
+  CommandResponse command_response = 1;
+}
+
+message LegacyImportHeatLoadsRequest {
+  string file_path = 1;
+  string delimiter = 2;
+  Quantity quantity = 3;
+}
+
+message LegacyImportHeatLoadsResponse {
+  CommandResponse command_response = 1;
+}
+
+message LegacyExportTableRequest {
+  string file_path = 1;
+  string delimiter = 2;
+  Quantity quantity = 3;
+  bool export_only_visible_bodies = 4;
+}
+
+message LegacyExportTableResponse {
+  CommandResponse command_response = 1;
+}
