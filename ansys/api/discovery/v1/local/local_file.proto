@@ -2,9 +2,9 @@
 
 // ##########################################################################################
 // ##                                                                                      ##
-// ##                     !!!  WARNING - LEGACY API - USE DISCOURAGED  !!!                 ##
+// ##                     !!!  WARNING - LOCAL API - USE DISCOURAGED  !!!                 ##
 // ##                                                                                      ##
-// ##  The methods exposed by this service are LEGACY methods and are NOT aligned with     ##
+// ##  The methods exposed by this service are LOCAL methods and are NOT aligned with     ##
 // ##  the ansys.api.discovery.v1 API design pattern (e.g. they rely on server-local file  ##
 // ##  paths instead of the streamed / entity-based v1 conventions).                       ##
 // ##                                                                                      ##
@@ -16,7 +16,7 @@
 // ##########################################################################################
 
 syntax = "proto3";
-package ansys.api.discovery.v1.legacy.legacyfile;
+package ansys.api.discovery.v1.local;
 
 import "ansys/api/discovery/v1/commands/file.proto";
 import "ansys/api/discovery/v1/commonenums.proto";
@@ -24,39 +24,39 @@ import "ansys/api/discovery/v1/commonmessages.proto";
 import "ansys/api/discovery/v1/design/designdoc.proto";
 import "ansys/api/discovery/v1/design/designmessages.proto";
 
-option csharp_namespace = "Ansys.Api.Discovery.V1.Legacy.LegacyFile";
+option csharp_namespace = "Ansys.Api.Discovery.V1.Local";
 
-// WARNING - LEGACY SERVICE: not aligned with the v1 pattern, usage discouraged.
+// WARNING - LOCAL SERVICE: not aligned with the v1 pattern, usage discouraged.
 // Using it can lead to inconsistencies with the other v1 APIs and client-side
 // scripting portability is not guaranteed. See the disclaimer at the top of this file.
-service LegacyFile {
+service LocalFile {
 
-  rpc LegacyOpen(LegacyOpenRequest)
-    returns (LegacyOpenResponse);
+  rpc LocalOpen(LocalOpenRequest)
+    returns (LocalOpenResponse);
 
-  rpc LegacySave(LegacySaveRequest)
-    returns (LegacySaveResponse);
+  rpc LocalSave(LocalSaveRequest)
+    returns (LocalSaveResponse);
 
-  rpc LegacyTransferToMechanical(LegacyTransferToMechanicalRequest)
-    returns (LegacyTransferToMechanicalResponse);
+  rpc LocalTransferToMechanical(LocalTransferToMechanicalRequest)
+    returns (LocalTransferToMechanicalResponse);
 
-  rpc LegacyTransferToFluent(LegacyTransferToFluentRequest)
-    returns (LegacyTransferToFluentResponse);
+  rpc LocalTransferToFluent(LocalTransferToFluentRequest)
+    returns (LocalTransferToFluentResponse);
 
-  rpc LegacyTransferToHfss(LegacyTransferToHfssRequest)
-    returns (LegacyTransferToHfssResponse);
+  rpc LocalTransferToHfss(LocalTransferToHfssRequest)
+    returns (LocalTransferToHfssResponse);
 
-  rpc LegacyTransferToIcepak(LegacyTransferToIcepakRequest)
-    returns (LegacyTransferToIcepakResponse);
+  rpc LocalTransferToIcepak(LocalTransferToIcepakRequest)
+    returns (LocalTransferToIcepakResponse);
 
-  rpc LegacyImportHeatLoads(LegacyImportHeatLoadsRequest)
-    returns (LegacyImportHeatLoadsResponse);
+  rpc LocalImportHeatLoads(LocalImportHeatLoadsRequest)
+    returns (LocalImportHeatLoadsResponse);
 
-  rpc LegacyExportTable(LegacyExportTableRequest)
-    returns (LegacyExportTableResponse);
+  rpc LocalExportTable(LocalExportTableRequest)
+    returns (LocalExportTableResponse);
 }
 
-message LegacyOpenRequest {
+message LocalOpenRequest {
   string file_path = 1;
   ansys.api.discovery.v1.commands.file.OpenMode open_mode = 2;
   bool import_named_selections = 3;
@@ -64,78 +64,78 @@ message LegacyOpenRequest {
   map<string, ansys.api.discovery.v1.commands.file.ImportOptionDefinition> import_options_definitions = 5;
 }
 
-message LegacyOpenResponse {
+message LocalOpenResponse {
   ansys.api.discovery.v1.design.designdoc.DesignDocEntity design = 1;
-  CommandResponse command_response = 2;
+  ansys.api.discovery.v1.CommandResponse command_response = 2;
 }
 
-message LegacySaveRequest {
-  FileFormat format = 1;
+message LocalSaveRequest {
+  ansys.api.discovery.v1.FileFormat format = 1;
   ansys.api.discovery.v1.commands.file.SaveMode save_mode = 2;
   bool write_body_facets = 3;
-  optional EntityIdentifier parent_entity_id = 7; // this allows both part export and body export.
+  optional ansys.api.discovery.v1.EntityIdentifier parent_entity_id = 7; // this allows both part export and body export.
   string file_path = 4;
   optional ansys.api.discovery.v1.design.FMDExportOptions fmd_export_options = 8;
   optional ansys.api.discovery.v1.design.PMDBExportOptions pmdb_export_options = 9;
   ansys.api.discovery.v1.commands.file.SaveAsOptions save_as_options = 10;
 }
 
-message LegacySaveResponse {
+message LocalSaveResponse {
   string file_path = 1;
-  CommandResponse command_response = 2;
+  ansys.api.discovery.v1.CommandResponse command_response = 2;
 }
 
-message LegacyTransferToMechanicalRequest {
+message LocalTransferToMechanicalRequest {
   string file_path = 1;
   ansys.api.discovery.v1.commands.file.TransferPhysics transfer_physics = 2;
 }
 
-message LegacyTransferToMechanicalResponse {
-  CommandResponse command_response = 1;
+message LocalTransferToMechanicalResponse {
+  ansys.api.discovery.v1.CommandResponse command_response = 1;
 }
 
-message LegacyTransferToFluentRequest {
+message LocalTransferToFluentRequest {
   string file_path = 1;
 }
 
-message LegacyTransferToFluentResponse {
-  CommandResponse command_response = 1;
+message LocalTransferToFluentResponse {
+  ansys.api.discovery.v1.CommandResponse command_response = 1;
 }
 
-message LegacyTransferToHfssRequest {
+message LocalTransferToHfssRequest {
   string file_path = 1;
 }
 
-message LegacyTransferToHfssResponse {
-  CommandResponse command_response = 1;
+message LocalTransferToHfssResponse {
+  ansys.api.discovery.v1.CommandResponse command_response = 1;
 }
 
-message LegacyTransferToIcepakRequest {
+message LocalTransferToIcepakRequest {
   string file_path = 1;
   string file_filter = 2;
 }
 
-message LegacyTransferToIcepakResponse {
-  CommandResponse command_response = 1;
+message LocalTransferToIcepakResponse {
+  ansys.api.discovery.v1.CommandResponse command_response = 1;
 }
 
-message LegacyImportHeatLoadsRequest {
+message LocalImportHeatLoadsRequest {
   string file_path = 1;
   string delimiter = 2;
-  Quantity quantity = 3;
+  ansys.api.discovery.v1.Quantity quantity = 3;
 }
 
-message LegacyImportHeatLoadsResponse {
-  CommandResponse command_response = 1;
+message LocalImportHeatLoadsResponse {
+  ansys.api.discovery.v1.CommandResponse command_response = 1;
 }
 
-message LegacyExportTableRequest {
+message LocalExportTableRequest {
   string file_path = 1;
   string delimiter = 2;
-  Quantity quantity = 3;
+  ansys.api.discovery.v1.Quantity quantity = 3;
   bool export_only_visible_bodies = 4;
 }
 
-message LegacyExportTableResponse {
-  CommandResponse command_response = 1;
+message LocalExportTableResponse {
+  ansys.api.discovery.v1.CommandResponse command_response = 1;
 }
